@@ -15,7 +15,7 @@ The standard is built using a ["Docs as Code"](https://www.writethedocs.org/guid
 
 The following diagram illustrates how the source files in the repository are transformed into the final published standard.
 
-For more information on the processing that occurs during the build process, see [schema processing](reference.md#schema-processing) and [codelist processing](reference.md#codelist-processing).
+For more information on the processing that occurs during the build process, see [schema processing](Reference.md#schema-processing) and [codelist processing](Reference.md#codelist-processing).
 
 ```mermaid
     graph LR
@@ -49,7 +49,7 @@ For more information on the processing that occurs during the build process, see
 The following diagram illustrates the workflow for making changes to the schema, codelists and documentation.
 
 > [!TIP]
-> For a practical lesson in editing the standard, check out the [contribution workflow tutorial](tutorials.md#contribution-workflow-tutorial-edit-build-and-test).
+> For a practical lesson in editing the standard, check out the [contribution workflow tutorial](Tutorials.md#contribution-workflow-tutorial-edit-build-and-test).
 
 ```mermaid
     flowchart LR
@@ -75,10 +75,10 @@ The following diagram illustrates the workflow for making changes to the schema,
 
 The key steps in the workflow are:
 
-1. **Set up your development environment:** Install the tools you need to edit, test and build the standard. The recommended approach is to [use GitHub Codespaces](how-to.md#use-github-codespaces), a pre-configured and hosted development environment.
-2. **Create a branch:** [Branches](reference.md#branches) are used to separate development of new features, and to stage changes for inclusion in future releases.
-3. **Edit files:** Edit the schema, codelists and/or Markdown files in the repository's [directory structure](reference.md#directory-structure).
+1. **Set up your development environment:** Install the tools you need to edit, test and build the standard. The recommended approach is to [use GitHub Codespaces](How-to-guides.md#use-github-codespaces), a pre-configured and hosted development environment.
+2. **Create a branch:** [Branches](Reference.md#branches) are used to separate development of new features, and to stage changes for inclusion in future releases.
+3. **Edit files:** Edit the schema, codelists and/or Markdown files in the repository's [directory structure](Reference.md#directory-structure).
 4. **Build the documentation**:** Check that the build succeeds, correct any errors, and preview your changes locally.
-5. **Test the schema and codelists:** [Run tests](how_to.md#run-tests) to identify common issues and [resolve any failures](how-to.md#resolve-check-failures).
+5. **Test the schema and codelists:** [Run tests](How-to-guides.md#run-tests) to identify common issues and [resolve any failures](How-to-guides.md#resolve-check-failures).
 6. **Commit your changes:** Once the docs build succeeds, the tests pass, and you are happy with your changes, commit them to your branch.
 7. **Merge your changes:** Create a pull request to merge your changes into the current staging branch.
