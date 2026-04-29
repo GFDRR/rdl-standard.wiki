@@ -1,10 +1,9 @@
-## Style guides
+This page contains style guides for authoring and editing schema, codelists and documentation. 
+## Schema style guide
 
-### Schema style guide
+### Field descriptions
 
-#### Field descriptions
-
-##### Codelists
+#### Codelists
 
 Use the following template, noting that any `_` characters in the codelist title need to be replaced with the `-` character in the codelist URL:
 
@@ -12,12 +11,12 @@ Use the following template, noting that any `_` characters in the codelist title
 The <semantics>, from the <open|closed> [<codelist_title> codelist](https://docs.riskdatalibrary.org/en/{{version}}/reference/codelists/#codelist-title).
 ```
 
-### Changelog style guide
+## Changelog style guide
 
 - Use the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 - Begin each entry with a link to the pull request for the change.
 
-#### Normative content
+### Normative content
 
 Changelog entries should be descriptive:
 
@@ -28,6 +27,6 @@ If changes are made to files under the `schema` directory, it is assumed that co
 
 For changes to schema and codelists, preserve schema/codelist ordering when adding new changelog entries. Otherwise, to reduce merge conflicts, add new changelog entries to the end of the relevant bullet list.
 
-#### Non-normative content
+### Non-normative content
 
 Changelog entries should be descriptive. Do not add an entry like "Improve primer." Instead, simply add the PR number to the "Primer" list item.
