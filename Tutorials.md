@@ -1,4 +1,6 @@
-# Contribution workflow tutorial: edit, build, and test
+This page contains tutorials to help you learn how to edit the standard.
+
+## Contribution workflow tutorial: edit, build, and test
 
 This tutorial introduces the recommended workflow for standard development: automatically build the documentation each time you make a change, and run tests before comitting any changes.
 
