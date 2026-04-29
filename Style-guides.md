@@ -1,4 +1,5 @@
-This page contains style guides for authoring and editing schema, codelists and documentation. 
+This page contains style guides for authoring and editing schema, codelists and documentation.
+
 ## Schema style guide
 
 ### Field descriptions
