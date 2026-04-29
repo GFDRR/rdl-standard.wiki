@@ -1,5 +1,3 @@
-## Reference
-
 This section contains the following reference documentation:
 
 - [GitHub repository](#github-repository)
@@ -7,11 +5,11 @@ This section contains the following reference documentation:
 - [Read the Docs](#read-the-docs)
 - [manage.py](#managepy)
 
-### GitHub repository
+## GitHub repository
 
 The project repository is hosted on GitHub.
 
-#### Branches
+### Branches
 
 The `main` branch is used to build the 'live' version of the standard documentation.
 
@@ -21,7 +19,7 @@ Feature branches branch off the `dev` branch, with work merged into the `dev` br
 
 [Branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule) are configured for the `main` and `dev` branches. The rules prevent commits being made directly by requiring [pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) before commits can be merged. They also require approvals and status checks to pass before merging.
 
-#### Directory structure
+### Directory structure
 
 - `.github/`: Issue templates and GitHub Actions workflows
 - `docs/`:
@@ -42,15 +40,15 @@ The following files are created by running a build and are not version controlle
 - `.ve/`: Python virtual environment (if using [python3-venv](#python3-venv))
 - `docs/_readthedocs`: Built HTML documentation
 
-### Sphinx
+## Sphinx
 
 [Sphinx](https://www.sphinx-doc.org/) is the documentation generator used to build the HTML documentation from Markdown source files. It uses the [MyST - Markedly Structured Text - Parser](https://myst-parser.readthedocs.io/en/latest/index.html) to parse the Markdown source files.
 
-#### Configuration
+### Configuration
 
 The Sphinx configuration for this project is based on the [Open Data Services Sphinx Base](https://github.com/OpenDataServices/sphinx-base) and is defined in `docs/conf.py`. As part of the documentation build process, `conf.py` processes the schema and codelists for inclusion in the published documentation:
 
-##### Schema processing
+#### Schema processing
 
 The source schema is structured according to the principle of ["Don't repeat yourself" (DRY)](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself). In practice, this means use of reusable subschemas (the [`$defs` keyword](https://json-schema.org/understanding-json-schema/structuring#defs)), pointers (the [`$ref` keyword](https://json-schema.org/understanding-json-schema/structuring#dollarref)) and inheritance (the [`allOf` keyword](https://json-schema.org/understanding-json-schema/reference/combining#allOf)). 
 
@@ -69,20 +67,20 @@ Therefore, during the build process (defined in `docs/conf.py`), the source sche
 
 In all cases, `{{version}}` placeholders are replaced with the current branch name / version number.
 
-##### Codelist processing
+#### Codelist processing
 
 `conf.py` outputs the following codelist files in `docs/_readthedocs/html/codelists`:
 
 * Individual `process_type_<hazard_type>.csv` codelists for each hazard type, e.g. `process_type_earthquake.csv`
 * Individual `imt_<hazard_type>.csv` codelists for each hazard type, e.g. `imt_earthquake.csv`
 
-### Read the Docs
+## Read the Docs
 
 [Read the Docs](https://readthedocs.org/) builds and hosts the standard documentation site.
 
 Whenever a commit is pushed to a branch in the GitHub repository, Read the Docs automatically builds the [version](https://docs.readthedocs.io/en/stable/tutorial/index.html#versioning-documentation) associated with the branch and hosts it at https://rdl-standard.readthedocs.io/en/<branch name>.
 
-#### Configuration
+### Configuration
 
 https://rdl-standard.readthedocs.io/en/latest redrirects to https://rdl-standard.readthedocs.io/en/main.
 
@@ -95,14 +93,14 @@ https://rdl-standard.readthedocs.io/en/latest redrirects to https://rdl-standard
 
 Other than the `main` branch, all branches are hidden from the [flyout menu](https://docs.readthedocs.io/en/stable/flyout-menu.html).
 
-#### Credentials
+### Credentials
 
 You can find credentials for Read the Docs in the Open Data Services password database.
 
-### manage.py
+## manage.py
 
 The standard repository includes a command-line utility for administrative tasks. For information on the available commands, run `./manage.py --help`.
 
-### pre-commit hooks
+## pre-commit hooks
 
 A pre-commit hook is used to format Markdown files in the `docs` directory.
