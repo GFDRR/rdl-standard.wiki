@@ -1,5 +1,3 @@
-## How-to guides
-
 This section contains the following how-to guides:
 
 * [Use GitHub Codespaces](#use-github-codespaces)
@@ -12,13 +10,13 @@ This section contains the following how-to guides:
 * [Update requirements](#update-requirements)
 * [Add an RDLS metadata example](#add-an-rdls-metadata-example)
 
-### Use GitHub Codespaces
+## Use GitHub Codespaces
 
 A codespace is a development environment that's hosted in the cloud. You can connect to a codespace from your browser or from Visual Studio Code.
 
 The RDLS development environment contains everything you need to edit, test and build the RDLS schema, codelists and documentation. By using a hosted development environment, you avoid any problems that might arise from setting up a development environment on your local machine.
 
-#### Create a new codespace
+### Create a new codespace
 
 1. Open the [RDLS GitHub repository](https://github.com/GFDRR/rdl-standard)
 2. Click the  green **<> Code** button and select **Codespaces**
@@ -31,9 +29,7 @@ A web-based version of Visual Studio Code will open in a new browser tab. For an
 * Running tests and building documentation using the [**terminal**](https://code.visualstudio.com/docs/terminal/basics)
 * Committing and pushing changes using the [**source control interface**](https://code.visualstudio.com/docs/sourcecontrol/overview#_source-control-interface) panel
 
-
-
-### Propose changes
+## Propose changes
 
 Before completing the steps below, you first need to [set up a local development environment](#set-up-a-local-development-environment) so that you can resolve build errors and test failures before pushing your changes to GitHub. Alternatively, if your change is simple, you can use the [GitHub web editor](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files) and skip the running the pre-commit script, running the tests and building the documentation locally.
 
@@ -50,9 +46,9 @@ Before completing the steps below, you first need to [set up a local development
 
 Once the pull request is merged, the updated documentation is available to preview at [https://rdl-standard.readthedocs.io/en/dev](https://rdl-standard.readthedocs.io/en/dev).
 
-### Set up a local development environment
+## Set up a local development environment
 
-#### Clone the repository
+### Clone the repository
 
 ```bash
 git clone git@github.com:GFDRR/rdl-standard.git
@@ -61,19 +57,19 @@ cd rdl-standard
 
 Subsequent instructions assume that your current working directory is `rdl-standard`, unless otherwise stated.
 
-#### Update submodules
+### Update submodules
 
 ```bash
 git submodule update --init --recursive --remote 
 ```
 
-#### Create and activate a Python virtual environment
+### Create and activate a Python virtual environment
 
 The following instructions assume you have [Python 3.12](https://www.python.org/downloads/) or newer installed on your machine.
 
 You can use your preferred method of managing Python virtual environments, e.g. `pyenv` or `python3-venv`:
 
-##### pyenv
+#### pyenv
 
 1. Install [pyenv](https://github.com/pyenv/pyenv). The [pyenv installer](https://github.com/pyenv/pyenv-installer) is recommended.
 1. Create a virtual environment.
@@ -94,7 +90,7 @@ You can use your preferred method of managing Python virtual environments, e.g. 
    pyenv local rdl-standard
    ```
 
-##### python3-venv
+#### python3-venv
 
 `venv` is included in the standard Python installation.
 
@@ -124,16 +120,16 @@ You can use your preferred method of managing Python virtual environments, e.g. 
       .\.ve\Scripts\activate
       ```
 
-#### Install requirements
+### Install requirements
 
 ```bash
 pip install --upgrade pip setuptools
 pip install -r requirements.txt
 ```
 
-### Resolve check failures
+## Resolve check failures
 
-#### mdformat
+### mdformat
 
 If this check fails, run the following command to fix markdown formatting:
 
@@ -141,11 +137,11 @@ If this check fails, run the following command to fix markdown formatting:
 mdformat docs
 ```
 
-#### tests
+### tests
 
 If this check fails, review the output to identify which test failed:
 
-##### test_json.py::test_empty
+#### test_json.py::test_empty
 
 Review the warnings to identify the empty JSON files and remove the files.
 
@@ -157,7 +153,7 @@ Run the following command to indent JSON files:
 ocdskit indent -r .
 ```
 
-##### test_json.py::test_invalid_json
+#### test_json.py::test_invalid_json
 
 Review the warnings to identify the invalid JSON files and correct the errors.
 
@@ -165,7 +161,7 @@ Review the warnings to identify the invalid JSON files and correct the errors.
 
 Review the warnings to identify and correct the errors. For more information on each test, see https://jscc.readthedocs.io/en/latest/api/testing/checks.html#module-jscc.testing.checks.
 
-### Build the documentation
+## Build the documentation
 
 Sphinx, which builds the documentation, doesn’t watch directories for changes. To regenerate the documentation, start an HTML server, and refresh the browser whenever changes are made, run:
 
@@ -182,11 +178,11 @@ make html
 python -m http.server --directory _readthedocs/html
 ```
 
-### Deploy changes
+## Deploy changes
 
 To deploy the `dev` branch to the live documentation site, [create a pull request](https://github.com/GFDRR/rdl-standard/compare) to merge the `dev` branch into the `main` branch. Once the pull request is merged, the changes are automatically deployed to the live site at [https://rdl-standard.readthedocs.io/en/](https://rdl-standard.readthedocs.io/en/).
 
-### Release a new version
+## Release a new version
 
 1. Update the MAJOR.MINOR `version` in `conf.py`.
 1. Update the MAJOR.MINOR.PATCH version number in the following files:
@@ -208,7 +204,7 @@ To deploy the `dev` branch to the live documentation site, [create a pull reques
   git push --follow-tags
 ```
 
-### Update requirements
+## Update requirements
 
 1. Install `pip-tools`.
    ```bash
