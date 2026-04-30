@@ -78,7 +78,7 @@ The key steps in the workflow are:
 1. **Set up your development environment:** Install the tools you need to edit, test and build the standard. The recommended approach is to [use GitHub Codespaces](https://github.com/GFDRR/rdl-standard/wiki/How‐to-guides#use-github-codespaces), a pre-configured and hosted development environment.
 2. **Create a branch:** Create a [branches](https://github.com/GFDRR/rdl-standard/wiki/Reference#branches) from the current staging branch, to develop features, fix bugs, or safely experiment with new ideas in a contained area of the repository.
 3. **Edit files:** Edit the schema, codelists and/or Markdown files in the repository's [directory structure](https://github.com/GFDRR/rdl-standard/wiki/Reference#directory-structure).
-4. **Build the documentation**:** Check that the build succeeds, correct any errors, and preview your changes locally.
-5. **Test the schema and codelists:** [Run tests](https://github.com/GFDRR/rdl-standard/wiki/How‐to-guides#run-tests) to identify common issues and [resolve any failures](https://github.com/GFDRR/rdl-standard/wiki/How‐to-guides#resolve-check-failures).
+4. **Build the documentation**:** Check that the build succeeds, [correct any errors](https://github.com/GFDRR/rdl-standard/wiki/How‐to-guides#resolve-build-errors), and preview your changes locally.
+5. **Test the schema and codelists:** [Run tests](https://github.com/GFDRR/rdl-standard/wiki/How‐to-guides#run-tests) to identify common issues and [resolve any failures](https://github.com/GFDRR/rdl-standard/wiki/How‐to-guides#resolve-test-failures).
 6. **Commit your changes:** Once the docs build succeeds, the tests pass, and you are happy with your changes, commit them to your branch.
 7. **Merge your changes:** Create a pull request to merge your changes into the current staging branch for inclusion in a future release.
