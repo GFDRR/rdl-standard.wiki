@@ -13,7 +13,7 @@ The recommended approach to setting up your development environment is to [use G
 
 A codespace is a development environment that's hosted in the cloud. You can connect to a codespace from your browser or from Visual Studio Code.
 
-> ![NOTE]
+> [!NOTE]
 > All GitHub personal accounts include a quota of free compute time and storage for GitHub Codespaces, after which usage is billable. It is expected that using the RDLS development environment is unlikely to exceed the free quota. However, it is good practice to [stop a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace#stopping-a-codespace) when it is not in use and [delete a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/deleting-a-codespace) when it is no longer needed. For more information on quotas and costs, see [GitHub Codespaces billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces).
 
 Follow the steps below to set up the RDLS development environment in a codespace.
