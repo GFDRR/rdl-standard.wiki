@@ -4,7 +4,7 @@ This page contains tutorials to help you learn how to edit the standard.
 
 This tutorial introduces the recommended workflow for standard development: automatically build the documentation each time you make a change, and run tests before comitting any changes.
 
-> ! [IMPORTANT]
+> [!IMPORTANT]
 > Before beginning the tutorial, you need to [set up your development environment using GitHub Codespaces](https://github.com/GFDRR/rdl-standard/wiki/How‐to-guides#use-github-codespaces).
 
 **Build the documentation, start a webserver and rebuild on changes**
