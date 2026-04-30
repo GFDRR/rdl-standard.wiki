@@ -11,13 +11,13 @@ The project repository is hosted on GitHub.
 
 ### Branches
 
-The `main` branch is used to build the 'live' version of the standard documentation.
+The live (`X.Y`) branch for the current version is used to build the 'live' version of the standard documentation.
 
-The `dev` branch is used to stage changes to the `main` branch.
+The staging (`X.Y-dev`) branch is used to stage changes to the live branch.
 
-Feature branches branch off the `dev` branch, with work merged into the `dev` branch before finally being merged into the `main` branch.
+Feature branches branch off the staging branch, with work merged into the staging branch before finally being merged into the live branch.
 
-[Branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule) are configured for the `main` and `dev` branches. The rules prevent commits being made directly by requiring [pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) before commits can be merged. They also require approvals and status checks to pass before merging.
+[Branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule) are configured for the live and staging branches. The rules prevent commits being made directly by requiring [pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) before commits can be merged. They also require approvals and status checks to pass before merging.
 
 ### Directory structure
 
@@ -30,15 +30,17 @@ Feature branches branch off the `dev` branch, with work merged into the `dev` br
   - `.tx/`: Transifex configuration (not yet implemented)
   - `img/`: Images used in the documentation
   - `locale/`: Translations of the English documentation (not yet implemented)
-- `examples`: Example JSON files, CSV files and figures
+- `examples`: Example JSON files and figures
 - `schema/`: schema- and codelist-related files
 - `specs/`: TBD
 - `SteeringCommittee/`: Minutes of steering committee meetings
 
 The following files are created by running a build and are not version controlled:
 
-- `.ve/`: Python virtual environment (if using [python3-venv](#python3-venv))
+- `.temp`
 - `docs/_readthedocs`: Built HTML documentation
+
+For a full list of non-version controlled files, see `.gitignore`.
 
 ## Sphinx
 
@@ -100,6 +102,38 @@ You can find credentials for Read the Docs in the Open Data Services password da
 ## manage.py
 
 The standard repository includes a command-line utility for administrative tasks. For information on the available commands, run `./manage.py --help`.
+
+## Python tests
+
+[pytest](https://docs.pytest.org/en/stable/) and [JSCC](https://jscc.readthedocs.io/en/latest/) are used to run tests on the standard to mitigate the risk of updates introducing errors. The tests are stored in the `tests/` directory and include the following checks:
+
+### test_csv.py
+
+Ensures all CSV files are valid: no empty rows or columns, no leading or trailing whitespace in cells, same number
+of cells in each row, and unique values in the Code column for codelists.
+
+### test_examples.py
+
+Validates JSON examples stored in the `examples/` directory against the RDLS schema.
+
+### test_json.py
+
+Ensures:
+
+* JSON and other files are not empty.
+* JSON files are indented properly. Note this test can often fail on problems that are not to do with indents.
+* JSON files can be parsed.
+
+### test_schema.py
+
+Checks that:
+
+* The RDLS schema is valid against the JSON Schema 2020-12 specification.
+* Fields whose `type` keyword includes `array` must set the `items` keyword.
+* The `codelist`, `openCodelist` and `enum` keywords are used correctly.
+* Properties listed in `required` are defined in `properties` or `patternProperties`, including those inherited via `allOf`.
+* `$ref`'erences are resolvable.
+* Objects in arrays have an `id` field.
 
 ## pre-commit hooks
 

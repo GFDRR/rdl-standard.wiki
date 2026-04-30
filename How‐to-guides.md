@@ -5,18 +5,29 @@ This section contains the following how-to guides:
 * [Set up a local development environment](#set-up-a-local-development-environment)
 * [Resolve check failures](#resolve-check-failures)
 * [Build the documentation](#build-the-documentation)
+* [Run tests](#run-tests)
 * [Deploy changes](#deploy-changes)
 * [Release a new version](#release-a-new-version)
 * [Update requirements](#update-requirements)
 * [Add an RDLS metadata example](#add-an-rdls-metadata-example)
 
-## Use GitHub Codespaces
+> [!TIP]
+> For a practical lesson in editing the standard, check out the [contribution workflow tutorial](https://github.com/GFDRR/rdl-standard/wiki/Tutorials#contribution-workflow-tutorial-edit-build-and-test).
+
+## Set up your development environment
+
+The RDLS development environment contains everything you need to edit, test and build the RDLS schema, codelists and documentation.
+
+The recommended approach to setting up your development environment is to [use GitHub Codespaces](#use-github-codespaces), a pre-configured and hosted development environment. By using a hosted development environment, you avoid any problems that might arise from setting up a development environment on your local machine. However, if you are familiar with managing Python virtual environments and dependencies, you can [set up a development environment on your local machine](#set-up-a-local-development-environment).
+
+### Use GitHub Codespaces
 
 A codespace is a development environment that's hosted in the cloud. You can connect to a codespace from your browser or from Visual Studio Code.
 
-The RDLS development environment contains everything you need to edit, test and build the RDLS schema, codelists and documentation. By using a hosted development environment, you avoid any problems that might arise from setting up a development environment on your local machine.
+> ![NOTE]
+> All GitHub personal accounts include a quota of free compute time and storage for GitHub Codespaces, after which usage is billable. It is expected that using the RDLS development environment is unlikely to exceed the free quota. However, it is good practice to [stop a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace#stopping-a-codespace) when it is not in use and [delete a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/deleting-a-codespace) when it is no longer needed. For more information on quotas and costs, see [GitHub Codespaces billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces).
 
-### Create a new codespace
+Follow the steps below to set up the RDLS development environment in a codespace.
 
 1. Open the [RDLS GitHub repository](https://github.com/GFDRR/rdl-standard)
 2. Click the  green **<> Code** button and select **Codespaces**
@@ -29,26 +40,11 @@ A web-based version of Visual Studio Code will open in a new browser tab. For an
 * Running tests and building documentation using the [**terminal**](https://code.visualstudio.com/docs/terminal/basics)
 * Committing and pushing changes using the [**source control interface**](https://code.visualstudio.com/docs/sourcecontrol/overview#_source-control-interface) panel
 
-## Propose changes
+### Set up a local development environment
 
-Before completing the steps below, you first need to [set up a local development environment](#set-up-a-local-development-environment) so that you can resolve build errors and test failures before pushing your changes to GitHub. Alternatively, if your change is simple, you can use the [GitHub web editor](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files) and skip the running the pre-commit script, running the tests and building the documentation locally.
+The recommended approach is to [use GitHub Codespaces](#use-github-codespaces) for your development environment. However, if you prefer to set up a development environment on your local machine, follow the steps below:
 
-1. Agree on a proposal in a [GitHub issue](https://github.com/GFDRR/rdl-standard/issues).
-1. Create a branch from the `dev` branch.
-1. Make your changes. Do not use normative keywords in non-normative content. For more information, see [normative and non-normative content in RDLS](https://docs.google.com/document/d/13g1SZO3ZSHbkymtc69lQOu9vB9vlZVZnodAcxC50l1M/edit#).
-1. Run the tests (`pytest tests`) and [resolve any errors](#resolve-check-failures).
-1. [Build the documentation](#build-the-documentation), [resolve any errors](#resolve-check-failures) and [preview your changes locally](#build-the-documentation).
-1. Commit your changes to your branch and push it to GitHub. Your changes are available for anyone to preview at \[https://rdl-standard.readthedocs.io/en/{branch name}\](https://rdl-standard.readthedocs.io/en/{branch name}).
-1. [Create a pull request](https://github.com/GFDRR/rdl-standard/compare):
-
-- Set the base branch to `dev`.
-- Reference the issue number in the description.
-
-Once the pull request is merged, the updated documentation is available to preview at [https://rdl-standard.readthedocs.io/en/dev](https://rdl-standard.readthedocs.io/en/dev).
-
-## Set up a local development environment
-
-### Clone the repository
+#### Clone the repository
 
 ```bash
 git clone git@github.com:GFDRR/rdl-standard.git
@@ -57,44 +53,19 @@ cd rdl-standard
 
 Subsequent instructions assume that your current working directory is `rdl-standard`, unless otherwise stated.
 
-### Update submodules
+#### Update submodules
 
 ```bash
 git submodule update --init --recursive --remote 
 ```
 
-### Create and activate a Python virtual environment
+#### Create and activate a Python virtual environment
 
 The following instructions assume you have [Python 3.12](https://www.python.org/downloads/) or newer installed on your machine.
 
-You can use your preferred method of managing Python virtual environments, e.g. `pyenv` or `python3-venv`:
+You can use your preferred method of managing Python virtual environments, e.g. to use `venv`, which is included in the standard Python installation:
 
-#### pyenv
-
-1. Install [pyenv](https://github.com/pyenv/pyenv). The [pyenv installer](https://github.com/pyenv/pyenv-installer) is recommended.
-1. Create a virtual environment.
-
-   ```bash
-   pyenv virtualenv rdl-standard
-   ```
-
-1. Activate the virtual environment
-
-   ```bash
-   pyenv activate rdl-standard
-   ```
-
-1. Set the local application-specific virtual environment. Once set, navigating to the `rdl-standard` directory will automatically activate the environment.
-
-   ```bash
-   pyenv local rdl-standard
-   ```
-
-#### python3-venv
-
-`venv` is included in the standard Python installation.
-
-1. Create a virtual environment called .ve.
+1. Create a virtual environment called `.ve`.
     a. Linux/MacOS users
 
       ```bash
@@ -120,14 +91,60 @@ You can use your preferred method of managing Python virtual environments, e.g. 
       .\.ve\Scripts\activate
       ```
 
-### Install requirements
+#### Install requirements
 
 ```bash
 pip install --upgrade pip setuptools
 pip install -r requirements.txt
 ```
 
-## Resolve check failures
+## Propose changes
+
+Before completing the steps below, you first need to [set up your development environment](#set-up-a-local-development-environment) so that you can check for build errors and test failures before pushing your changes to GitHub. Alternatively, if your change is simple, you can use the [GitHub web editor](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files) and skip the steps marked \[Local\]:
+
+1. Agree on a proposal in a [GitHub issue](https://github.com/GFDRR/rdl-standard/issues).
+1. Create a branch from the current staging (`X.Y-dev`) branch, e.g. `1.0-dev`.
+1. Make your changes. Do not use normative keywords in non-normative content. For more information, see [normative and non-normative content in RDLS](https://docs.google.com/document/d/13g1SZO3ZSHbkymtc69lQOu9vB9vlZVZnodAcxC50l1M/edit#).
+1. [Build the documentation](#build-the-documentation), [resolve any errors](#resolve-build-errors) and preview your changes.
+1. [Run the tests](#run-tests) and [resolve any failures](#resolve-test-failures).
+1. Commit your changes to your branch and push it to GitHub. Your changes are available for anyone to preview at \[https://docs.riskdatalibrary.org/en/{branch name}\](https://docs.riskdatalibrary.org/en/{branch name}).
+1. [Create a pull request](https://github.com/GFDRR/rdl-standard/compare):
+
+- Set the base branch to the current staging (`X.Y-dev`) branch.
+- Reference the issue number in the description.
+
+## Build the documentation
+
+Sphinx, which builds the documentation, doesn’t watch directories for changes. To regenerate the documentation, start an HTML server, and refresh the browser whenever changes are made, run:
+
+```bash
+cd docs
+make autobuild
+```
+
+Alternatively, build the documentation and view it using a local web server:
+
+```bash
+cd docs
+make html
+python -m http.server --directory _readthedocs/html
+```
+
+## Resolve build errors
+
+TO-DO
+
+## Run tests
+
+[Python tests](https://github.com/GFDRR/rdl-standard/wiki/Reference#python-tests) perform a variety of checks on the schema, codelists and other files.
+
+Use the following command to run the tests:
+
+```bash
+pytest tests
+```
+
+## Resolve test failures
 
 ### mdformat
 
@@ -161,26 +178,10 @@ Review the warnings to identify the invalid JSON files and correct the errors.
 
 Review the warnings to identify and correct the errors. For more information on each test, see https://jscc.readthedocs.io/en/latest/api/testing/checks.html#module-jscc.testing.checks.
 
-## Build the documentation
-
-Sphinx, which builds the documentation, doesn’t watch directories for changes. To regenerate the documentation, start an HTML server, and refresh the browser whenever changes are made, run:
-
-```bash
-cd docs
-make autobuild
-```
-
-Alternatively, build the documentation and view it using a local web server:
-
-```bash
-cd docs
-make html
-python -m http.server --directory _readthedocs/html
-```
 
 ## Deploy changes
 
-To deploy the `dev` branch to the live documentation site, [create a pull request](https://github.com/GFDRR/rdl-standard/compare) to merge the `dev` branch into the `main` branch. Once the pull request is merged, the changes are automatically deployed to the live site at [https://rdl-standard.readthedocs.io/en/](https://rdl-standard.readthedocs.io/en/).
+To deploy a staging (`X.Y-dev`) branch to the live documentation site, [create a pull request](https://github.com/GFDRR/rdl-standard/compare) to merge the staging branch into the live (`X.Y`) branch. Once the pull request is merged, the changes are automatically deployed to the live site at [https://docs.riskdatalibrary.org/en/](https://docs.riskdatalibrary.org/en/).
 
 ## Release a new version
 
@@ -189,7 +190,7 @@ To deploy the `dev` branch to the live documentation site, [create a pull reques
   * `docs/conf.py`: update `release`
   * `docs/reference/schema/index.md`: update the canonical schema URL
   * `schema/rdls_schema.json`: update `id` and `properties/links/prefixItems/properties/href/const`
-  * `schema/rdls_package_schema.json`: update `id` and `properties/networks/items/$ref`
+
 1. Update the version number and date in `docs/about/changelog.md`
 
 1. Create a tag. For example:
