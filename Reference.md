@@ -1,9 +1,4 @@
-This section contains the following reference documentation:
-
-- [GitHub repository](#github-repository)
-- [Sphinx](#sphinx)
-- [Read the Docs](#read-the-docs)
-- [manage.py](#managepy)
+This section contains reference documentation describing the technical configuration of the GitHub repository and documentation site.
 
 ## GitHub repository
 
