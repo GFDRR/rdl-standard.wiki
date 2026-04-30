@@ -1,15 +1,4 @@
-This section contains the following how-to guides:
-
-* [Use GitHub Codespaces](#use-github-codespaces)
-* [Propose changes](#propose-changes)
-* [Set up a local development environment](#set-up-a-local-development-environment)
-* [Resolve check failures](#resolve-check-failures)
-* [Build the documentation](#build-the-documentation)
-* [Run tests](#run-tests)
-* [Deploy changes](#deploy-changes)
-* [Release a new version](#release-a-new-version)
-* [Update requirements](#update-requirements)
-* [Add an RDLS metadata example](#add-an-rdls-metadata-example)
+This section contains how-to guides covering the processes for developing and maintaining RDLS.
 
 > [!TIP]
 > For a practical lesson in editing the standard, check out the [contribution workflow tutorial](https://github.com/GFDRR/rdl-standard/wiki/Tutorials#contribution-workflow-tutorial-edit-build-and-test).
