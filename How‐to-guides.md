@@ -173,6 +173,26 @@ Review the warnings to identify the invalid JSON files and correct the errors.
 
 Review the warnings to identify and correct the errors. For more information on each test, see https://jscc.readthedocs.io/en/latest/api/testing/checks.html#module-jscc.testing.checks.
 
+## Commit changes
+
+1. [Stage your changes using VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_staging-changes), or via the terminal:
+    ```bash
+    git add path/to/changed/file
+    ```
+1. [Commit your changes using VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_commit-your-changes), or via the terminal:
+    ```bash
+    git commit -m "Explanation of changes"
+    ```
+If you committed a change to a Markdown file, a [pre-commit hook](https://github.com/GFDRR/rdl-standard/wiki/Reference#pre-commit-hooks) runs to check that the file is correctly formatted. If there are formatting errors:
+
+* **The commit will be blocked:** The hook will report a failure and prevent the commit from completing.
+* **Files are automatically fixed:** The hook will automatically fix the formatting errors in your Markdown files.
+* **Next steps:**
+  * **In VS Code**: You will see an error notification. Review the changes in your "Source Control" tab (they will appear as unstaged changes), stage the fixes, and click **Commit** again.
+  * **In the terminal:** Run `git add path/to/changed/file` to stage the automatic formatting fixes, then run your `git commit` command again.
+
+> [!NOTE]
+> The pre-commit hook does not run on files in `docs/reference/schema` because the format of the :externallinks: option of the jsonschema directives used on the schema reference pages is incompatible with the Markdown formatter.
 
 ## Deploy changes
 
