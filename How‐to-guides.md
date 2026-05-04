@@ -105,7 +105,7 @@ Before completing the steps below, you first need to [set up your development en
 1. Make your changes. Do not use normative keywords in non-normative content. For more information, see [normative and non-normative content in RDLS](https://docs.google.com/document/d/13g1SZO3ZSHbkymtc69lQOu9vB9vlZVZnodAcxC50l1M/edit#).
 1. [Local] [Build the documentation](#build-the-documentation), [resolve any errors](#resolve-build-errors) and preview your changes.
 1. [Local] [Run the tests](#run-tests) and [resolve any failures](#resolve-test-failures).
-1. Commit your changes to your branch and push it to GitHub. Your changes are available for anyone to preview at \[https://docs.riskdatalibrary.org/en/{branch name}\](https://docs.riskdatalibrary.org/en/{branch name}).
+1. [Commit your changes]](#commit-changes) to your branch and push it to GitHub. Your changes are available for anyone to preview at \[https://docs.riskdatalibrary.org/en/{branch name}\](https://docs.riskdatalibrary.org/en/{branch name}).
 1. [Create a pull request](https://github.com/GFDRR/rdl-standard/compare), set the base branch to the current staging (`X.Y-dev`) branch, reference the issue number in the description.
 
 ## Build the documentation
