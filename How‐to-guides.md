@@ -89,6 +89,8 @@ pip install -r requirements.txt
 
 #### Install pre-commit hooks
 
+For more information, see [pre-commit hooks](https://github.com/GFDRR/rdl-standard/wiki/Reference#pre-commit-hooks).
+
 ```bash
 pre-commit install
 pre-commit install-hooks
