@@ -87,6 +87,13 @@ pip install --upgrade pip setuptools
 pip install -r requirements.txt
 ```
 
+#### Install pre-commit hooks
+
+```bash
+pre-commit install
+pre-commit install-hooks
+```
+
 ## Propose changes
 
 Before completing the steps below, you first need to [set up your development environment](#set-up-a-local-development-environment) so that you can check for build errors and test failures before pushing your changes to GitHub. Alternatively, if your change is simple, you can use the [GitHub web editor](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files) and skip the steps marked \[Local\]:
