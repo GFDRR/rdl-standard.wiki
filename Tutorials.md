@@ -52,18 +52,8 @@ This tutorial introduces the recommended workflow for standard development: auto
     ============================================================ 6 passed in 1.18s ============================================================
     ```
 
-If the documentation builds successfully, you are happy with your changes, and the tests pass, then you are ready to commit your changes.
-
-**Commit your changes**
-1. [Stage your changes using VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_staging-changes), or via the terminal:
-    ```bash
-    git add docs/index.md
-    ```
-1. [Commit your changes using VS Code](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#_commit-your-changes), or via the terminal:
-    ```bash
-    git commit -m "docs/index.md: Update title"
-    ```
+If the documentation builds successfully, you are happy with your changes, and the tests pass, then you are ready to [commit your changes](https://github.com/GFDRR/rdl-standard/wiki/How%E2%80%90to-guides#commit-changes).
 
 **Wrap up**
 
-If you were editing the standard 'for real', the next steps would be to [push your changes to GitHub]() and [create a pull request]() to merge them in to the current staging branch. However, since this is a tutorial, you can [delete your branch](https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees#_rename-and-delete-branches) and [delete your codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/deleting-a-codespace).
+If you were editing the standard 'for real', the next steps would be to [sync your changes to GitHub](https://code.visualstudio.com/docs/sourcecontrol/overview#_sync-with-remotes) and [create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to merge your branch in to the current staging branch. However, since this is a tutorial, you can [delete your branch](https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees#_rename-and-delete-branches) and [delete your codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/deleting-a-codespace).
