@@ -132,7 +132,7 @@ Checks that:
 
 ## pre-commit hooks
 
-A pre-commit hook is used to format Markdown files in the `docs` directory.
+A [pre-commit](https://pre-commit.com/) hook formats Markdown files in the `docs` directory using [mdformat-myst](https://github.com/executablebooks/mdformat-myst). The configuration for the pre-commit hook is stored in `.pre-commit-config.yaml`. 
 
 ## Metadata Editor Examples
 
