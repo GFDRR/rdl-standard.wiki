@@ -331,6 +331,9 @@ For example, a broken link on line 37 of `docs/about/roadmap.md` would be report
 
 To resolve the error, open the file, locate the broken link and fix it.
 
+> [!IMPORTANT]
+> This check might erroneously report working links as being broken due to web servers blocking automated requests. To exclude a link from the check, add a regex to `linkcheck_ignore` in `docs/conf.py`.
+
 ## Deploy changes
 
 To deploy a staging (`X.Y-dev`) branch to the live documentation site, [create a pull request](https://github.com/GFDRR/rdl-standard/compare) to merge the staging branch into the live (`X.Y`) branch. Once the pull request is merged, the changes are automatically deployed to the live site at [https://docs.riskdatalibrary.org/en/](https://docs.riskdatalibrary.org/en/).
