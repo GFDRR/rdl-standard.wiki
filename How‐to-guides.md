@@ -337,6 +337,10 @@ To deploy a staging (`X.Y-dev`) branch to the live documentation site, [create a
 
 ## Release a new version
 
+1. Update the currency codelist:
+   ```bash
+   ./manage.py update-currency
+   ```
 1. Update the MAJOR.MINOR `version` in `conf.py`.
 1. Update the MAJOR.MINOR.PATCH version number in the following files:
   * `docs/conf.py`: update `release`
