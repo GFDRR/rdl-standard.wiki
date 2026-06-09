@@ -259,7 +259,7 @@ When a schema test fails, the terminal output will provide a **JSON Pointer** an
 
 Most failures in this suite can be resolved by following these general principles:
 
-* **Check for Missing Metadata:** RDLS requires most fields to have a `title` and `description`. Ensure these are present and not empty for any new properties.
+* **Check for Missing Metadata:** RDLS requires most fields to have a `title` and `description`. Ensure these are present and not empty for any new properties. If the test fails on a part of the schema that is not expected to have metadata, add the JSON Pointer to `validate_metadata_presence_allow_missing` in `tests/test_schema.py`.
 * **Verify Property Definitions:** If a property is listed as `required`, it must be defined in the `properties` section of that object, or inherited via `allOf`.
 * **Enforce Strict Types:** The RDLS schema generally does not allow `null` types (e.g., `["string", "null"]`). Use a single specific type and make the field optional by omitting it from the `required` list instead.
 * **Synchronize Codelists and Enums:** The `validate_codelist_enum` check ensures that the schema's `enum` values match the corresponding CSV codelist. 
